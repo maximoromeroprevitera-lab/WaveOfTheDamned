@@ -6,6 +6,7 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
     private float horizontalInput;
+    public int FacingDirection { get; private set; } = 1;
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -26,11 +27,16 @@ public class PlayerMovement : MonoBehaviour
     }
     private void HandleFacingDirection()
     {
-        if (horizontalInput == 0 || spriteRenderer == null)
+        if (horizontalInput == 0)
         {
             return;
         }
 
-        spriteRenderer.flipX = horizontalInput < 0;
+        FacingDirection = horizontalInput > 0 ? 1 : -1;
+
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.flipX = FacingDirection < 0;
+        }
     }
 }
