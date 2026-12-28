@@ -26,4 +26,5 @@ public class PlayerDataSO : ScriptableObject
     public float dashCost = 18f;
     public float rollCost = 15f;
     public float defenseCostPerSecond = 12f;
+    public float defenseMoveSpeedMultiplier = 0.4f;
 }

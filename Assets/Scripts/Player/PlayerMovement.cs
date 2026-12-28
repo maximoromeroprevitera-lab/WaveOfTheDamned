@@ -7,10 +7,15 @@ public class PlayerMovement : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private float horizontalInput;
     public int FacingDirection { get; private set; } = 1;
+    public bool IsMovementLocked { get; private set; }
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+    }
+    public void SetMovementLocked(bool locked)
+    {
+        IsMovementLocked = locked;
     }
     private void Update()
     {
@@ -20,9 +25,11 @@ public class PlayerMovement : MonoBehaviour
     }
     private void FixedUpdate()
     {
-        rb.linearVelocity = new Vector2(
-            horizontalInput * playerData.moveSpeed,
-            rb.linearVelocity.y
+        if (IsMovementLocked)
+        {
+            return;
+        }
+        rb.linearVelocity = new Vector2( horizontalInput * playerData.moveSpeed, rb.linearVelocity.y
         );
     }
     private void HandleFacingDirection()
